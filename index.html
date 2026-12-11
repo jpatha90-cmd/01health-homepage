@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>01Health</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400&amp;family=Newsreader:opsz,wght@6..72,400&amp;display=swap">
+<style>
+body{margin:0;background:#0F0E0D}
+*{font-style:normal;box-sizing:border-box}
+a{color:#F3EFE7}
+@font-face{font-family:'Tiempos Headline';src:url('assets/0dc4d464c5.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Tiempos Text Test';src:url('assets/ef108fed71.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+.hd{font-family:'Tiempos Headline','Newsreader',Georgia,serif;font-weight:400;font-synthesis:none;letter-spacing:-0.02em;text-wrap:balance}
+.tx{font-family:'Tiempos Text Test','Newsreader',Georgia,serif;font-weight:400;font-synthesis:none;letter-spacing:-0.01em}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1}
+a:focus-visible,button:focus-visible{outline:2px solid #F3EFE7;outline-offset:3px}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(15,14,13,0.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(42,39,34,0.7)}
+.nl{text-decoration:none;color:#A8A196;transition:color .2s ease}
+.nl:hover{color:#FFFFFF}
+.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.btn.solid:hover{background:#FFFFFF}
+.btn.line:hover{border-color:#F3EFE7;background:rgba(243,239,231,0.06)}
+
+.film{clip-path:inset(0 max(clamp(20px,3vw,40px),calc((100vw - 1280px) / 2)) round 8px)}
+.film video{transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.film:hover video{transform:scale(1.025)}
+.film .pill{transition:background-color .25s ease}
+.film:hover .pill{background:#FFFFFF}
+
+/* logo grids */
+.lgrid{display:grid;border-top:1px solid #2A2722;border-left:1px solid #2A2722}
+.lc{display:flex;align-items:center;justify-content:center;border-right:1px solid #2A2722;border-bottom:1px solid #2A2722;transition:background-color .3s ease}
+.lc:hover{background:#171513}
+.lc>*{opacity:.72;transition:opacity .3s ease}
+.lc:hover>*{opacity:1}
+.lgrid:has(.lc:hover) .lc:not(:hover)>*{opacity:.4}
+.pl{display:block;width:100%;aspect-ratio:5 / 2;background-image:url('assets/c7d8544e13.png');background-size:600% 300%;background-repeat:no-repeat}
+.band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #2A2722;border-bottom:1px solid #2A2722}
+.bc{display:flex;align-items:center;justify-content:center;min-height:120px;border-left:1px solid #2A2722;transition:background-color .3s ease}
+.bc:hover{background:#171513}
+.bc img{display:block;width:auto;opacity:.95;transition:opacity .3s ease}
+.bc:hover img{opacity:1}
+.band:has(.bc:hover) .bc:not(:hover) img{opacity:.4}
+
+/* companies */
+.pan{transition:filter .45s ease}
+.duo:has(.pan:hover) .pan:not(:hover){filter:brightness(.6)}
+.pan .pimg{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.pan:hover .pimg{transform:scale(1.04)}
+.pan .go{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.pan:hover .go{background:#F3EFE7!important;color:#0F0E0D!important;border-color:#F3EFE7!important}
+.clogo{color:#FFFFFF;transition:color .45s ease}
+.pan:hover .c32{color:#EC4B26}
+.pan:hover .cax{color:#F4FFA8}
+.pan .ttl{transition:color .25s ease}
+.pan:hover .ttl{color:#FFFFFF}
+
+/* specialists strip */
+.hstrip{display:flex;gap:8px;container-type:inline-size}
+.hp{position:relative;flex:1 1 0;min-width:0;border-radius:8px;overflow:hidden;background:#1A1815;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}
+.hp.main{flex-grow:3}
+.hp:not(.main):hover{flex-grow:3}
+.hstrip:has(.hp:not(.main):hover) .hp.main{flex-grow:1}
+.hp>img{position:absolute;top:0;left:50%;width:max(100%,628px);width:max(100%,calc((100cqw - 24px) / 2));height:100%;translate:-50% 0;object-fit:cover}
+.hp .role{opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.hp.main .role,.hp:hover .role{opacity:1;transform:none}
+.hstrip:has(.hp:not(.main):hover) .hp.main .role{opacity:0}
+.layer{border:1px solid #2A2722;transition:border-color .3s ease}
+.layer:hover{border-color:#5A554C}
+.layer .hp{border-radius:6px}
+.fc{transition:background-color .25s ease}
+.fc:hover{background:#171513}
+.dv{position:relative}
+.dv::before{content:'';position:absolute;left:-1px;top:26px;bottom:26px;width:1px;background:#2A2722}
+@media (max-width: 820px){.g3{grid-template-columns:minmax(0,1fr)!important}}
+
+/* stories */
+.ctl{transition:background-color .2s ease,border-color .2s ease}
+.ctl:hover{background:rgba(243,239,231,0.08);border-color:#F3EFE7!important}
+.shot img,.shot video{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img,.shot:hover video{transform:scale(1.03)}
+.swap{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+
+/* voices */
+.vtrack{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.vcard{transition:filter .6s ease}
+.vcard .vm img,.vcard .vm video{transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+.vcard:hover .vm img,.vcard:hover .vm video{transform:scale(1.03)}
+.vcard .vt{transition:opacity .5s ease}
+.vcard .vp{transition:background-color .25s ease}
+.vcard:hover .vp{background:#FFFFFF}
+.mqw{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mqw:hover .mq{animation-play-state:paused}
+.mi{position:relative;display:flex;align-items:center;padding:0 36px}
+.mi::after{content:'';position:absolute;right:0;top:50%;width:1px;height:22px;margin-top:-11px;background:#3A362F}
+.mi .pl{width:220px;opacity:.9;transition:opacity .3s ease}
+.mi:hover .pl{opacity:1}
+
+/* stats */
+.stat{color:#F3EFE7;transition:background-color .25s ease}
+.stat:hover{background:#171513;color:#FFFFFF}
+.stat .src{color:#8F887C;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(243,239,231,0.2);transition:color .25s ease,text-decoration-color .25s ease}
+.stat:hover .src{color:#F3EFE7;text-decoration-color:#F3EFE7}
+
+/* careers */
+.acc .t{transition:color .25s ease}
+.acc:hover .t{color:#FFFFFF}
+.acc .sg{transition:color .25s ease}
+.acc:hover .sg{color:#F3EFE7}
+.tp img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.tp:hover img{transform:scale(1.04)}
+
+/* way in */
+.wrow{transition:background-color .25s ease}
+.wrow:hover{background:#171513}
+.wrow .do{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.wrow:hover .do{background:#F3EFE7!important;color:#0F0E0D!important;border-color:#F3EFE7!important}
+.wrow .who{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.wrow:hover .who{transform:translateX(6px)}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.r1{animation:rise .8s cubic-bezier(.2,.7,.2,1) .05s both}
+.r2{animation:rise .8s cubic-bezier(.2,.7,.2,1) .15s both}
+@supports (animation-timeline: view()) {
+  @keyframes rv{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
+  .rv2{animation-range:entry 12% cover 21%}
+  @keyframes lit{from{color:#4A453D}to{color:#F3EFE7}}
+  @keyframes lit2{from{color:#4A453D}to{color:#8F887C}}
+  .lit{animation:lit linear both;animation-timeline:view();animation-range:cover 30% cover 48%}
+  .lit2{animation:lit2 linear both;animation-timeline:view();animation-range:cover 12% cover 30%}
+  @keyframes open{from{clip-path:inset(0 max(clamp(20px,3vw,40px),calc((100vw - 1280px) / 2)) round 8px)}to{clip-path:inset(0 0 round 0px)}}
+  .film{animation:open linear both;animation-timeline:view();animation-range:cover 26% cover 56%}
+}
+@media (prefers-reduced-motion: reduce){
+  .r1,.r2,.rv,.lit,.lit2,.film,.swap,.mq{animation:none!important}
+  .vtrack{transition:none!important}
+  .film video,.pan .pimg,.hp,.hp>img,.shot img,.tp img,.wrow .who{transition:none!important}
+}
+@media (max-width: 820px){
+  .g12{grid-template-columns:minmax(0,1fr)!important}
+  .g12>*{grid-column:auto!important}
+  .g2{grid-template-columns:minmax(0,1fr)!important}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .g6{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .band{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .band>:first-child{grid-column:span 2}
+  .hstrip{flex-direction:column;height:auto!important}
+  .hp{flex:none!important;height:340px}
+  .hp .role{opacity:1!important;transform:none!important}
+  .hp>img{left:0!important;width:100%!important;translate:none!important}
+  .navl{display:none!important}
+}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="background: #0F0E0D; color: #F3EFE7; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
+
+<div class="nav">
+<header style="max-width: 1360px; margin: 0 auto; padding: 14px clamp(20px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" aria-label="01Health home" style="display: inline-flex; align-items: center; text-decoration: none"><img src="assets/354f62fc5f.svg" alt="01Health" style="display: block; height: 20px; width: auto"></a>
+<nav class="navl" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 14px">
+<a class="nl" href="#companies">Companies</a>
+<a class="nl" href="#why">Why we exist</a>
+<a class="nl" href="#people">People</a>
+<a class="nl" href="#proof">Proof</a>
+<a class="nl" href="#careers">Careers</a>
+</nav>
+<a class="btn solid" href="#start" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 4px; background: #F3EFE7; color: #0F0E0D; text-decoration: none; font-size: 14px; font-weight: 500">Get in touch</a>
+</header>
+</div>
+
+<section id="top" style="max-width: 1360px; margin: 0 auto; padding: clamp(64px, 7vw, 104px) clamp(20px, 3vw, 40px) 0">
+<div class="g12" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; align-items: end">
+<h1 class="hd r1" style="grid-column: span 8; margin: 0; font-size: clamp(46px, 6vw, 88px); line-height: 1; letter-spacing: -0.03em">A specialist behind every local clinic.</h1>
+<p class="r2" style="grid-column: 10 / span 3; margin: 0 0 8px; font-size: 17px; line-height: 1.55; color: #A8A196">01Health is the company behind 32Co and Aerox. We put specialist care into the hands of local clinicians, and their patients.</p>
+</div>
+</section>
+<a id="film" class="film" href="#film" aria-label="Play the film with Dr Sonia Szamocki" style="position: relative; display: block; height: clamp(340px, 46vw, 680px); margin-top: 56px; overflow: hidden; background: #171513; color: #F3EFE7; text-decoration: none">
+<video src="assets/107f9f8b43.mp4" poster="assets/e201fbb7d5.jpg" autoplay muted loop playsinline aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 44%"></video>
+<div style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(15,14,13,0.78), rgba(15,14,13,0))"></div>
+<div style="position: absolute; left: max(calc(clamp(20px, 3vw, 40px) + 32px), calc((100vw - 1280px) / 2 + 32px)); right: max(calc(clamp(20px, 3vw, 40px) + 32px), calc((100vw - 1280px) / 2 + 32px)); bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; font-weight: 500">Dr Sonia Szamocki</span><span style="font-size: 14px; color: #C9C2B6">Founder and CEO, on why 01Health exists</span></span>
+<span class="pill" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: #F3EFE7; color: #0F0E0D; font-size: 14px; font-weight: 500"><svg width="11" height="11" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"></path></svg>Play film<span class="mono" style="font-size: 12px; color: #5A554C">1:00</span></span>
+</div>
+</a>
+<section id="investors" style="max-width: 1360px; margin: 0 auto; padding: 56px clamp(20px, 3vw, 40px) 0">
+<div class="band rv">
+<div style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; min-height: 120px; padding: 20px 24px"><span style="font-size: 14px; color: #8F887C">Backed by</span><span class="hd" style="font-size: 24px; line-height: 1.15; color: #F3EFE7">$15M Series A</span></div>
+<div class="bc"><img src="assets/6d5696959c.png" alt="Balderton Capital" style="height: 30px"></div>
+<div class="bc"><img src="assets/564ebb6adb.png" alt="Gresham House Ventures" style="height: 33px"></div>
+<div class="bc"><img src="assets/23bbd498a2.png" alt="Wavemaker Three-Sixty Health" style="height: 30px"></div>
+<div class="bc"><img src="assets/1772536fec.png" alt="Eka" style="height: 28px"></div>
+</div>
+</section>
+
+<section id="why" style="max-width: 1360px; margin: 0 auto; padding: clamp(128px, 14vw, 208px) clamp(20px, 3vw, 40px) 0">
+<div class="g12" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px 24px; align-items: start">
+<h2 style="grid-column: span 3; margin: 8px 0 0; font-size: 16px; font-weight: 400; color: #A8A196">Why we exist</h2>
+<p class="hd" style="grid-column: 4 / span 7; margin: 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.26; letter-spacing: -0.012em; text-wrap: pretty"><span class="lit2" style="color: #8F887C">The best specialists work on a handful of streets. Most people never reach them, so they get passed from referral to referral, hoping to stumble on a fix.</span> <span class="lit" style="color: #F3EFE7">We put those specialists behind the clinic you already go to, so where you live no longer decides the care you get.</span></p>
+</div>
+</section>
+
+<section id="companies" style="max-width: 1360px; margin: 0 auto; padding: clamp(128px, 14vw, 208px) clamp(20px, 3vw, 40px) 0; display: flex; flex-direction: column; gap: 56px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 24px; text-align: left">
+<h2 class="hd" style="margin: 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.06">Our companies</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #A8A196; max-width: 400px">Two 01Health companies. Each one puts a specialty’s best people behind the local clinic.</p>
+</div>
+<div class="g2 duo" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<a class="pan rv " href="https://www.32co.com/" aria-label="Visit 32Co" style="display: flex; flex-direction: column; text-decoration: none; color: #F3EFE7">
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #171513">
+<img class="pimg" src="assets/bceb9b01a0.jpg" alt="A specialist and a patient talking in a consulting room" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
+<div style="position: absolute; inset: 0; background: rgba(15,14,13,0.26)"></div>
+<svg class="clogo c32" role="img" aria-label="32Co" viewBox="0 0 603 181" fill="currentColor" style="position: absolute; left: 50%; top: 50%; height: clamp(36px, 4vw, 56px); width: auto; transform: translate(-50%, -50%)"><path d="M493.901 172.16C483.536 166.598 475.446 158.761 469.885 148.649C464.323 138.537 461.542 126.908 461.542 113.762C461.542 100.616 464.323 88.9872 469.885 78.875C475.446 68.7628 483.536 61.1787 493.901 55.617C504.266 50.0553 516.401 47.2744 530.052 47.2744C543.703 47.2744 555.585 50.0553 565.95 55.617C576.315 61.1787 584.405 68.7628 589.967 78.875C595.528 88.9872 598.562 100.616 598.562 113.762C598.562 127.161 595.528 138.79 589.967 148.902C584.405 159.014 576.315 166.598 565.95 172.16C555.585 177.722 543.703 180.25 530.052 180.25C516.401 180.25 504.266 177.722 493.901 172.16ZM553.563 140.812C559.377 133.986 562.411 124.885 562.411 113.762C562.411 102.639 559.377 93.7905 553.563 86.7119C547.748 79.8862 539.911 76.3469 530.052 76.3469C520.193 76.3469 512.356 79.8862 506.541 86.7119C500.727 93.7905 497.946 102.639 497.946 113.762C497.946 124.885 500.727 133.986 506.541 140.812C512.356 147.891 520.193 151.177 530.052 151.177C539.911 151.177 547.748 147.891 553.563 140.812Z"></path><path d="M300.207 42.9769C307.285 29.3255 317.145 18.9605 330.291 11.3763C343.436 4.04499 358.857 0.25293 376.554 0.25293C390.205 0.25293 402.593 3.03377 413.716 8.34268C424.587 13.9044 433.435 21.4885 440.261 31.0951C446.834 40.9545 450.878 52.3307 452.395 64.9709H414.475C412.199 54.8587 407.649 47.0218 400.57 41.2073C393.492 35.3928 384.896 32.3591 374.531 32.3591C360.374 32.3591 348.998 37.668 340.908 48.2858C332.566 58.9036 328.521 73.0607 328.521 90.2514C328.521 107.442 332.566 121.599 340.908 132.217C348.998 142.835 360.374 148.144 374.531 148.144C384.896 148.144 393.492 145.363 400.57 139.548C407.649 133.734 412.199 125.644 414.475 115.532H452.395C450.878 128.425 446.834 139.801 440.261 149.408C433.435 159.267 424.587 166.851 413.716 172.16C402.593 177.722 390.205 180.25 376.554 180.25C358.857 180.25 343.436 176.711 330.291 169.126C317.145 161.795 307.285 151.43 300.207 137.779C293.128 124.127 289.842 108.453 289.842 90.2514C289.842 72.3023 293.128 56.6284 300.207 42.9769Z"></path><path d="M215.98 95.0546C224.576 88.2288 230.896 81.9087 234.941 76.0942C238.985 70.5325 241.008 64.2124 241.008 57.3867C241.008 48.7913 238.227 42.2184 233.171 37.6679C228.115 33.1174 221.289 30.5894 212.694 30.5894C204.351 30.5894 197.525 33.3702 192.469 38.9319C187.413 44.4936 184.885 52.0777 184.885 61.4315V64.2124H148.229V59.4091C148.229 48.2857 150.757 38.1735 156.065 29.0725C161.374 19.9716 168.959 12.893 178.818 7.83693C188.424 2.78084 199.801 0 212.694 0C233.424 0 249.35 5.05609 260.727 15.1683C272.103 25.2805 277.917 38.9319 277.917 55.8698C277.917 68.0044 274.884 78.6222 268.816 87.4704C262.749 96.3186 253.648 105.672 241.261 115.785L201.57 148.144H278.676V178.733H148.987V150.672L215.98 95.0546Z"></path><path d="M126.655 101.375C133.734 108.453 137.526 117.807 137.526 129.436C137.526 139.548 134.492 148.649 128.93 156.233C123.369 163.818 115.279 169.885 104.914 173.93C94.2961 178.227 82.1615 180.25 68.5101 180.25C47.2745 180.25 30.5894 174.941 18.4547 164.323C6.06731 153.705 0 138.79 0 119.83H36.1511C36.1511 129.689 39.4375 137.526 46.0104 143.088C52.3306 148.902 60.4203 151.683 70.5325 151.683C79.1279 151.683 86.2064 149.408 91.7681 144.857C97.3298 140.307 100.363 134.239 100.363 126.402C100.363 119.324 97.5826 113.762 92.0209 109.717C86.4592 105.672 78.3694 103.65 68.0045 103.65H50.5609V74.5775H65.982C75.5886 74.5775 83.1727 72.5551 88.4816 68.2574C93.7905 63.9597 96.5714 58.1452 96.5714 50.8139C96.5714 43.9881 94.0433 38.6792 89.2401 34.6344C84.184 30.8423 77.8638 28.8198 70.0269 28.8198C61.4315 28.8198 54.353 31.3479 48.7913 35.8984C43.2296 40.7017 40.1959 47.0218 40.1959 55.1115H4.55048C4.55048 38.1736 10.365 24.775 21.994 14.9156C33.623 5.30902 49.0441 0.25293 68.5101 0.25293C88.7344 0.25293 104.661 4.55061 116.037 13.146C127.414 21.7413 133.228 33.3703 133.228 47.5274C133.228 58.1452 129.942 66.4877 123.621 73.0607C117.301 79.6336 108.959 84.1841 98.5938 86.7121C109.97 89.493 119.324 94.2963 126.655 101.375Z"></path></svg>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; padding: 28px 4px 0">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 420px"><span class="hd ttl" style="font-size: 28px; line-height: 1.15">Orthodontics</span><span style="font-size: 16px; line-height: 1.55; color: #A8A196">Specialist orthodontists plan every case, so your own dentist can straighten your teeth.</span></div>
+<span class="go" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 4px; border: 1px solid #4A453D; color: #F3EFE7; text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap">Visit 32Co</span>
+</div>
+</a>
+<a class="pan rv rv2" href="https://01health.ai/uk/sleep" aria-label="Visit Aerox" style="display: flex; flex-direction: column; text-decoration: none; color: #F3EFE7">
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #171513">
+<img class="pimg" src="assets/04f89a9ac9.jpg" alt="A clinician talking with a patient" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%">
+<div style="position: absolute; inset: 0; background: rgba(15,14,13,0.26)"></div>
+<svg class="clogo cax" role="img" aria-label="Aerox" viewBox="0 0 664 160" fill="currentColor" style="position: absolute; left: 50%; top: 50%; height: clamp(36px, 4vw, 56px); width: auto; transform: translate(-50%, -50%)"><path d="M525.818 155.652L576.02 77.686L527.782 4.20703H561.436L595.371 58.8956L629.306 4.20703H661.839L613.881 77.686L663.802 155.652H629.586L594.53 98.1591L559.192 155.652H525.818Z"></path><path d="M455.291 159.859C411.821 159.859 379.008 130.131 379.008 79.9294C379.008 29.7281 411.821 0 455.291 0C498.481 0 531.294 29.7281 531.294 79.9294C531.294 130.131 498.481 159.859 455.291 159.859ZM455.291 134.057C484.739 134.057 501.566 111.06 501.566 79.9294C501.566 48.799 484.739 25.8018 455.291 25.8018C425.563 25.8018 408.736 48.799 408.736 79.9294C408.736 111.06 425.563 134.057 455.291 134.057Z"></path><path d="M302.924 155.653V4.2075H330.128V25.522C336.859 9.25568 348.357 1.96387 366.026 1.96387H385.377V28.607H360.136C339.102 28.607 331.53 40.6665 331.53 58.3351V155.653H302.924Z"></path><path d="M218.739 159.859C176.391 159.859 144.139 130.972 144.139 79.9294C144.139 30.8499 176.11 0 217.898 0C263.051 0 295.584 31.1304 289.694 89.7453H173.867C176.671 120.315 195.462 134.618 218.179 134.618C235.847 134.618 250.711 129.009 257.723 109.658H288.292C279.317 141.068 254.918 159.859 218.739 159.859ZM173.586 67.309H261.088C260.247 36.7395 238.932 25.2409 217.898 25.2409C196.864 25.2409 176.671 36.459 173.586 67.309Z"></path><path d="M54.4081 159.859C20.4731 159.859 0 142.19 0 113.584C0 84.4167 21.595 68.4308 54.1276 64.7849L81.8926 61.6999C98.4394 59.7367 105.17 54.969 105.17 44.5922C105.17 32.2522 93.1107 23.8386 71.7962 23.8386C51.3231 23.8386 34.7763 31.1304 33.9349 53.0058H5.32863C5.32863 22.4363 30.0086 0 70.394 0C107.975 0 133.216 17.1077 133.216 51.3231V155.652H106.573V129.289C97.598 147.238 79.3685 159.859 54.4081 159.859ZM60.0172 135.74C86.3798 135.74 104.89 116.669 104.89 91.7085V74.0399C100.963 78.8076 92.5498 82.7339 75.7226 84.6971L59.1758 86.6603C40.9463 88.9039 29.7281 96.7566 29.7281 112.462C29.7281 126.485 40.6658 135.74 60.0172 135.74Z"></path></svg>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; padding: 28px 4px 0">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 420px"><span class="hd ttl" style="font-size: 28px; line-height: 1.15">Sleep</span><span style="font-size: 16px; line-height: 1.55; color: #A8A196">Sleep specialists behind your dentist, to find and treat snoring and sleep apnoea.</span></div>
+<span class="go" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 4px; border: 1px solid #4A453D; color: #F3EFE7; text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap">Visit Aerox</span>
+</div>
+</a>
+</div>
+</section>
+
+<section id="people" style="max-width: 1360px; margin: 0 auto; padding: clamp(128px, 14vw, 208px) clamp(20px, 3vw, 40px) 0; display: flex; flex-direction: column; gap: 48px">
+<h2 class="hd rv" style="margin: 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.06; max-width: 560px">Specialists lead. Technology follows.</h2>
+<div class="rv">
+<div class="hstrip" style="height: clamp(460px, 44vw, 640px)">
+<figure class="hp main" style="margin: 0">
+<img src="assets/a997f84096.png" alt="Prof Ama Johal speaking at a lectern" style="object-position: center top">
+<div style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(15,14,13,0.82), rgba(15,14,13,0))"></div>
+<figcaption style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap"><span style="font-size: 16px; font-weight: 500; color: #FFFFFF">Prof Ama Johal</span><span class="role" style="font-size: 14px; color: #C9C2B6">Professor of orthodontics</span></figcaption>
+</figure>
+<figure class="hp" style="margin: 0">
+<img src="assets/9154dba8d4.jpg" alt="Dr Sonia Szamocki" style="object-position: center top">
+<div style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(15,14,13,0.82), rgba(15,14,13,0))"></div>
+<figcaption style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap"><span style="font-size: 16px; font-weight: 500; color: #FFFFFF">Dr Sonia Szamocki</span><span class="role" style="font-size: 14px; color: #C9C2B6">Founder and CEO, former A&amp;E doctor</span></figcaption>
+</figure>
+<figure class="hp" style="margin: 0">
+<img src="assets/d09474cd49.jpg" alt="Placeholder portrait for Dr Reena Wadia" style="object-position: center top">
+<div style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(15,14,13,0.82), rgba(15,14,13,0))"></div>
+<figcaption style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap"><span style="font-size: 16px; font-weight: 500; color: #FFFFFF">Dr Reena Wadia</span><span class="role" style="font-size: 14px; color: #C9C2B6">Specialist periodontist</span></figcaption>
+</figure>
+<figure class="hp" style="margin: 0">
+<img src="assets/7dbdeb3d7f.jpg" alt="Placeholder portrait of a partner dentist" style="object-position: center top">
+<div style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(15,14,13,0.82), rgba(15,14,13,0))"></div>
+<figcaption style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 3px; white-space: nowrap"><span style="font-size: 16px; font-weight: 500; color: #FFFFFF">Dr Simon Betts</span><span class="role" style="font-size: 14px; color: #C9C2B6">General dentist, 32Co partner practice</span></figcaption>
+</figure>
+</div>
+<div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px">
+<div class="fc" style="padding: 22px 20px 20px; border-left: 1px solid transparent; display: flex; flex-direction: column; gap: 6px"><span class="hd" style="font-size: 22px; line-height: 1.2">Specialists set the standard</span><span style="font-size: 15px; line-height: 1.5; color: #A8A196">The people above decide what good care looks like.</span></div>
+<div class="fc dv" style="padding: 22px 20px 20px; border-left: 1px solid transparent; display: flex; flex-direction: column; gap: 6px"><span class="hd" style="font-size: 22px; line-height: 1.2">01 learns it</span><span style="font-size: 15px; line-height: 1.5; color: #A8A196">Our AI takes in how they plan, check and decide.</span></div>
+<div class="fc dv" style="padding: 22px 20px 20px; border-left: 1px solid transparent; display: flex; flex-direction: column; gap: 6px"><span class="hd" style="font-size: 22px; line-height: 1.2">Your clinic delivers it</span><span style="font-size: 15px; line-height: 1.5; color: #A8A196">Every case gets that standard, with a specialist signing it off.</span></div>
+</div>
+</div>
+</section>
+
+<section id="stories" style="padding: clamp(128px, 14vw, 208px) 0 0; display: flex; flex-direction: column; gap: 56px; overflow: hidden">
+<div class="rv" style="max-width: 1360px; margin: 0 auto; width: 100%; padding: 0 clamp(20px, 3vw, 40px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<h2 class="hd" style="margin: 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.06">Hear it from the people who use it.</h2>
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="mono" style="font-size: 13px; color: #8F887C">1 / 5</span>
+<button type="button" class="ctl" aria-label="Previous story" data-onclick="prevStory" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4A453D; background: transparent; color: #F3EFE7; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg></button>
+<button type="button" class="ctl" aria-label="Next story" data-onclick="nextStory" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4A453D; background: transparent; color: #F3EFE7; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></button>
+</div>
+</div>
+<div class="rv">
+<div class="vtrack" style="display: flex; gap: 16px; width: max-content; margin-left: 50%; transform: translateX(calc(clamp(300px, 80vw, 1160px) * -0.5 - 0px))">
+
+<button data-i="0" type="button" class="vcard" aria-label="Piotr Piatek’s story" aria-pressed="true" data-onclick="c.pick" data-onmouseenter="c.enter" data-onmouseleave="c.leave" style="position: relative; flex: 0 0 clamp(300px, 80vw, 1160px); width: clamp(300px, 80vw, 1160px); aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #171513; color: #F3EFE7; text-align: left; cursor: pointer; filter: none">
+<span class="vm" style="position: absolute; top: 0; right: 0; bottom: 0; width: 46%; display: block; overflow: hidden; background: #1A1815">
+<img src="assets/e58553f426.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%">
+<video data-if hidden preload="none" data-src="assets/c03d3c484e.mp4" muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%"></video>
+</span>
+<span class="vt" style="position: absolute; left: clamp(24px, 6%, 72px); right: calc(46% + clamp(24px, 5%, 64px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; opacity: 1">
+<span class="tx" style="font-size: clamp(22px, 2.4vw, 34px); line-height: 1.22; text-wrap: pretty">“We didn’t change our team. We gave our team something genuinely worth running with. And they ran.”</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font: 500 16px 'Inter', system-ui, sans-serif">Piotr Piatek</span><span style="font: 400 14px 'Inter', system-ui, sans-serif; color: #C9C2B6">Senior Manager, White &amp; Co and Whytes Dental. 32Co partner</span></span>
+<span class="vp" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: #F3EFE7; color: #0F0E0D; font: 500 14px 'Inter', system-ui, sans-serif"><svg width="10" height="10" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"></path></svg>Hover to play</span>
+</span>
+</button>
+
+<button data-i="1" type="button" class="vcard" aria-label="Dr Odhran McNicholl’s story" aria-pressed="false" data-onclick="c.pick" data-onmouseenter="c.enter" data-onmouseleave="c.leave" style="position: relative; flex: 0 0 clamp(300px, 80vw, 1160px); width: clamp(300px, 80vw, 1160px); aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #171513; color: #F3EFE7; text-align: left; cursor: pointer; filter: brightness(.42)">
+<span class="vm" style="position: absolute; top: 0; right: 0; bottom: 0; width: 46%; display: block; overflow: hidden; background: #1A1815">
+<img src="assets/f8d28ec371.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%">
+<video data-if hidden preload="none" data-src="assets/43a8f1d0d1.mp4" muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%"></video>
+</span>
+<span class="vt" style="position: absolute; left: clamp(24px, 6%, 72px); right: calc(46% + clamp(24px, 5%, 64px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; opacity: 0">
+<span class="tx" style="font-size: clamp(22px, 2.4vw, 34px); line-height: 1.22; text-wrap: pretty">“Generally, people are unaware that their dentist can help, so most don’t think to ask their dentist about sleep problems.”</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font: 500 16px 'Inter', system-ui, sans-serif">Dr Odhran McNicholl</span><span style="font: 400 14px 'Inter', system-ui, sans-serif; color: #C9C2B6">Dentist and Aerox provider</span></span>
+<span class="vp" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: #F3EFE7; color: #0F0E0D; font: 500 14px 'Inter', system-ui, sans-serif"><svg width="10" height="10" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"></path></svg>Hover to play</span>
+</span>
+</button>
+
+<button data-i="2" type="button" class="vcard" aria-label="Emma Hyslop’s story" aria-pressed="false" data-onclick="c.pick" data-onmouseenter="c.enter" data-onmouseleave="c.leave" style="position: relative; flex: 0 0 clamp(300px, 80vw, 1160px); width: clamp(300px, 80vw, 1160px); aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #171513; color: #F3EFE7; text-align: left; cursor: pointer; filter: brightness(.42)">
+<span class="vm" style="position: absolute; top: 0; right: 0; bottom: 0; width: 46%; display: block; overflow: hidden; background: #1A1815">
+<img src="assets/4877f280f6.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%">
+<video data-if hidden preload="none" data-src="assets/fb94b01497.mp4" muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%"></video>
+</span>
+<span class="vt" style="position: absolute; left: clamp(24px, 6%, 72px); right: calc(46% + clamp(24px, 5%, 64px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; opacity: 0">
+<span class="tx" style="font-size: clamp(22px, 2.4vw, 34px); line-height: 1.22; text-wrap: pretty">“It’s much more of a personal relationship than anyone I’ve worked with in the past. If you say you need something, it happens.”</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font: 500 16px 'Inter', system-ui, sans-serif">Emma Hyslop</span><span style="font: 400 14px 'Inter', system-ui, sans-serif; color: #C9C2B6">Co-founder, Dental on Brunswick. 32Co partner</span></span>
+<span class="vp" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: #F3EFE7; color: #0F0E0D; font: 500 14px 'Inter', system-ui, sans-serif"><svg width="10" height="10" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"></path></svg>Hover to play</span>
+</span>
+</button>
+
+<button data-i="3" type="button" class="vcard" aria-label="Dr Makbule Ogretme’s story" aria-pressed="false" data-onclick="c.pick" data-onmouseenter="c.enter" data-onmouseleave="c.leave" style="position: relative; flex: 0 0 clamp(300px, 80vw, 1160px); width: clamp(300px, 80vw, 1160px); aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #171513; color: #F3EFE7; text-align: left; cursor: pointer; filter: brightness(.42)">
+<span class="vm" style="position: absolute; top: 0; right: 0; bottom: 0; width: 46%; display: block; overflow: hidden; background: #1A1815">
+<img src="assets/d09474cd49.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%">
+<video data-if hidden preload="none" data-src="assets/e4ab4fcef5.mp4" muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%"></video>
+</span>
+<span class="vt" style="position: absolute; left: clamp(24px, 6%, 72px); right: calc(46% + clamp(24px, 5%, 64px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; opacity: 0">
+<span class="tx" style="font-size: clamp(22px, 2.4vw, 34px); line-height: 1.22; text-wrap: pretty">“Their professionalism, expertise and ongoing support have made implementing sleep devices a smooth and rewarding process.”</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font: 500 16px 'Inter', system-ui, sans-serif">Dr Makbule Ogretme</span><span style="font: 400 14px 'Inter', system-ui, sans-serif; color: #C9C2B6">Dentist and Aerox provider</span></span>
+<span class="vp" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: #F3EFE7; color: #0F0E0D; font: 500 14px 'Inter', system-ui, sans-serif"><svg width="10" height="10" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"></path></svg>Hover to play</span>
+</span>
+</button>
+
+<button data-i="4" type="button" class="vcard" aria-label="Dr Sefa Ahiaku’s story" aria-pressed="false" data-onclick="c.pick" data-onmouseenter="c.enter" data-onmouseleave="c.leave" style="position: relative; flex: 0 0 clamp(300px, 80vw, 1160px); width: clamp(300px, 80vw, 1160px); aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #171513; color: #F3EFE7; text-align: left; cursor: pointer; filter: brightness(.42)">
+<span class="vm" style="position: absolute; top: 0; right: 0; bottom: 0; width: 46%; display: block; overflow: hidden; background: #1A1815">
+<img src="assets/7dbdeb3d7f.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%">
+<video data-if hidden preload="none" data-src="assets/78161dfefd.mp4" muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%"></video>
+</span>
+<span class="vt" style="position: absolute; left: clamp(24px, 6%, 72px); right: calc(46% + clamp(24px, 5%, 64px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-start; gap: 24px; opacity: 0">
+<span class="tx" style="font-size: clamp(22px, 2.4vw, 34px); line-height: 1.22; text-wrap: pretty">“With 32Co, the hassle is gone. The ortho does the heavy lifting, and the support is so good.”</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font: 500 16px 'Inter', system-ui, sans-serif">Dr Sefa Ahiaku</span><span style="font: 400 14px 'Inter', system-ui, sans-serif; color: #C9C2B6">Dentist, Liverpool. 32Co partner</span></span>
+<span class="vp" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: #F3EFE7; color: #0F0E0D; font: 500 14px 'Inter', system-ui, sans-serif"><svg width="10" height="10" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"></path></svg>Hover to play</span>
+</span>
+</button>
+
+</div>
+</div>
+<div class="mqw rv" style="margin-top: -28px" aria-label="Practices that work with our companies (placeholder logos)">
+<div class="mq">
+
+<span data-i="0" class="mi"><span class="pl" style="background-position: 0% 0%"></span></span>
+
+<span data-i="1" class="mi"><span class="pl" style="background-position: 20% 0%"></span></span>
+
+<span data-i="2" class="mi"><span class="pl" style="background-position: 40% 0%"></span></span>
+
+<span data-i="3" class="mi"><span class="pl" style="background-position: 60% 0%"></span></span>
+
+<span data-i="4" class="mi"><span class="pl" style="background-position: 80% 0%"></span></span>
+
+<span data-i="5" class="mi"><span class="pl" style="background-position: 100% 0%"></span></span>
+
+<span data-i="6" class="mi"><span class="pl" style="background-position: 0% 50%"></span></span>
+
+<span data-i="7" class="mi"><span class="pl" style="background-position: 20% 50%"></span></span>
+
+<span data-i="8" class="mi"><span class="pl" style="background-position: 40% 50%"></span></span>
+
+<span data-i="9" class="mi"><span class="pl" style="background-position: 60% 50%"></span></span>
+
+<span data-i="10" class="mi"><span class="pl" style="background-position: 80% 50%"></span></span>
+
+<span data-i="11" class="mi"><span class="pl" style="background-position: 100% 50%"></span></span>
+
+<span data-i="12" class="mi"><span class="pl" style="background-position: 0% 100%"></span></span>
+
+<span data-i="13" class="mi"><span class="pl" style="background-position: 20% 100%"></span></span>
+
+<span data-i="14" class="mi"><span class="pl" style="background-position: 40% 100%"></span></span>
+
+<span data-i="15" class="mi"><span class="pl" style="background-position: 60% 100%"></span></span>
+
+<span data-i="16" class="mi"><span class="pl" style="background-position: 80% 100%"></span></span>
+
+<span data-i="17" class="mi"><span class="pl" style="background-position: 100% 100%"></span></span>
+
+<span data-i="18" class="mi"><span class="pl" style="background-position: 0% 0%"></span></span>
+
+<span data-i="19" class="mi"><span class="pl" style="background-position: 20% 0%"></span></span>
+
+<span data-i="20" class="mi"><span class="pl" style="background-position: 40% 0%"></span></span>
+
+<span data-i="21" class="mi"><span class="pl" style="background-position: 60% 0%"></span></span>
+
+<span data-i="22" class="mi"><span class="pl" style="background-position: 80% 0%"></span></span>
+
+<span data-i="23" class="mi"><span class="pl" style="background-position: 100% 0%"></span></span>
+
+<span data-i="24" class="mi"><span class="pl" style="background-position: 0% 50%"></span></span>
+
+<span data-i="25" class="mi"><span class="pl" style="background-position: 20% 50%"></span></span>
+
+<span data-i="26" class="mi"><span class="pl" style="background-position: 40% 50%"></span></span>
+
+<span data-i="27" class="mi"><span class="pl" style="background-position: 60% 50%"></span></span>
+
+<span data-i="28" class="mi"><span class="pl" style="background-position: 80% 50%"></span></span>
+
+<span data-i="29" class="mi"><span class="pl" style="background-position: 100% 50%"></span></span>
+
+<span data-i="30" class="mi"><span class="pl" style="background-position: 0% 100%"></span></span>
+
+<span data-i="31" class="mi"><span class="pl" style="background-position: 20% 100%"></span></span>
+
+<span data-i="32" class="mi"><span class="pl" style="background-position: 40% 100%"></span></span>
+
+<span data-i="33" class="mi"><span class="pl" style="background-position: 60% 100%"></span></span>
+
+<span data-i="34" class="mi"><span class="pl" style="background-position: 80% 100%"></span></span>
+
+<span data-i="35" class="mi"><span class="pl" style="background-position: 100% 100%"></span></span>
+
+</div>
+</div>
+</section>
+
+<section id="proof" style="max-width: 1360px; margin: 0 auto; padding: clamp(128px, 14vw, 208px) clamp(20px, 3vw, 40px) 0; display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 24px">
+<h2 class="hd" style="margin: 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.06">What it adds up to.</h2>
+</div>
+<div class="g4 rv" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #2A2722; border-bottom: 1px solid #2A2722">
+
+<a data-i="0" class="stat" href="#proof" style="min-height: 252px; padding: 32px 28px 28px; border-left: 1px solid transparent; display: flex; flex-direction: column; gap: 16px; text-decoration: none">
+<span class="hd" style="font-size: clamp(48px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em">1,200+</span>
+<span style="font-size: 16px; line-height: 1.5; color: #C9C2B6; max-width: 240px">Partner practices using our companies</span>
+<span class="src mono" style="margin-top: auto; font-size: 13px">See the list</span>
+</a>
+
+<a data-i="1" class="stat" href="#proof" style="min-height: 252px; padding: 32px 28px 28px; border-left: 1px solid #2A2722; display: flex; flex-direction: column; gap: 16px; text-decoration: none">
+<span class="hd" style="font-size: clamp(48px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em">4.98</span>
+<span style="font-size: 16px; line-height: 1.5; color: #C9C2B6; max-width: 240px">Average rating from dentists, all time</span>
+<span class="src mono" style="margin-top: auto; font-size: 13px">Source</span>
+</a>
+
+<a data-i="2" class="stat" href="#proof" style="min-height: 252px; padding: 32px 28px 28px; border-left: 1px solid #2A2722; display: flex; flex-direction: column; gap: 16px; text-decoration: none">
+<span class="hd" style="font-size: clamp(48px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em">95%</span>
+<span style="font-size: 16px; line-height: 1.5; color: #C9C2B6; max-width: 240px">32Co cases finished within one refinement</span>
+<span class="src mono" style="margin-top: auto; font-size: 13px">Source</span>
+</a>
+
+<a data-i="3" class="stat" href="#proof" style="min-height: 252px; padding: 32px 28px 28px; border-left: 1px solid #2A2722; display: flex; flex-direction: column; gap: 16px; text-decoration: none">
+<span class="hd" style="font-size: clamp(48px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em">2×</span>
+<span style="font-size: 16px; line-height: 1.5; color: #C9C2B6; max-width: 240px">Growth in ortho cases inside one partner group, in six months</span>
+<span class="src mono" style="margin-top: auto; font-size: 13px">Case study</span>
+</a>
+
+</div>
+</section>
+
+<section id="careers" style="max-width: 1360px; margin: 0 auto; padding: clamp(128px, 14vw, 208px) clamp(20px, 3vw, 40px) 0">
+<div class="g12" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 24px; align-items: start">
+<div class="rv" style="grid-column: span 5; display: flex; flex-direction: column; gap: 20px">
+<h2 class="hd" style="margin: 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.06">Built by people who care.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #A8A196; max-width: 440px">Bringing specialist care to every local clinic takes 100+ people across clinical, product and operations, who treat every patient as if they were their own.</p>
+<a class="btn solid" href="https://01health.ai/uk/careers" style="align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 4px; background: #F3EFE7; color: #0F0E0D; text-decoration: none; font-size: 15px; font-weight: 500">See open roles</a>
+<div style="display: flex; flex-direction: column; margin-top: 36px; border-bottom: 1px solid #2A2722">
+
+<div data-i="0" style="border-top: 1px solid #2A2722">
+<button type="button" class="acc" aria-expanded="true" data-onclick="v.pick" style="width: 100%; min-height: 68px; padding: 0; border: 0; background: transparent; color: #F3EFE7; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; cursor: pointer">
+<span class="hd t" style="font-size: 22px; line-height: 1.2">True ownership</span>
+<span aria-hidden="true" class="mono sg" style="font-size: 16px; color: #8F887C">−</span>
+</button>
+<p data-if class="swap" style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #C9C2B6; max-width: 460px">You don’t wait to be told. You look for what needs doing and do it, and treat the company’s problems as your own.</p>
+</div>
+
+<div data-i="1" style="border-top: 1px solid #2A2722">
+<button type="button" class="acc" aria-expanded="false" data-onclick="v.pick" style="width: 100%; min-height: 68px; padding: 0; border: 0; background: transparent; color: #F3EFE7; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; cursor: pointer">
+<span class="hd t" style="font-size: 22px; line-height: 1.2">Trust battery</span>
+<span aria-hidden="true" class="mono sg" style="font-size: 16px; color: #8F887C">+</span>
+</button>
+<p data-if hidden class="swap" style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #C9C2B6; max-width: 460px">The confidence others have in you, earned through consistent delivery, quality and reliability. A full battery gives you enormous freedom to grow.</p>
+</div>
+
+<div data-i="2" style="border-top: 1px solid #2A2722">
+<button type="button" class="acc" aria-expanded="false" data-onclick="v.pick" style="width: 100%; min-height: 68px; padding: 0; border: 0; background: transparent; color: #F3EFE7; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; cursor: pointer">
+<span class="hd t" style="font-size: 22px; line-height: 1.2">Empathy</span>
+<span aria-hidden="true" class="mono sg" style="font-size: 16px; color: #8F887C">+</span>
+</button>
+<p data-if hidden class="swap" style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #C9C2B6; max-width: 460px">For customers and for each other. We care for our customers and their patients as if they were our own.</p>
+</div>
+
+<div data-i="3" style="border-top: 1px solid #2A2722">
+<button type="button" class="acc" aria-expanded="false" data-onclick="v.pick" style="width: 100%; min-height: 68px; padding: 0; border: 0; background: transparent; color: #F3EFE7; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; cursor: pointer">
+<span class="hd t" style="font-size: 22px; line-height: 1.2">Insatiable curiosity</span>
+<span aria-hidden="true" class="mono sg" style="font-size: 16px; color: #8F887C">+</span>
+</button>
+<p data-if hidden class="swap" style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #C9C2B6; max-width: 460px">We never stop wanting to be better: at thinking, at understanding the world, at contributing to something that matters.</p>
+</div>
+
+</div>
+</div>
+<div class="rv" style="grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div class="tp" style="grid-column: span 2; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #1A1815"><img src="assets/2cd433127e.jpg" alt="The whole team on the decking in front of the lake" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%"></div>
+<div class="tp" style="aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #1A1815"><img src="assets/5717722204.jpg" alt="The team on retreat, one in an 01Health T-shirt" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 48% center"></div>
+<div class="tp" style="aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #1A1815"><video src="assets/2ee208925a.mp4" poster="assets/e648ef4569.jpg" autoplay muted loop playsinline aria-label="Hattie, Head of People, talking about the culture at 01Health" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
+</div>
+</div>
+</section>
+
+<section id="start" style="max-width: 1360px; margin: 0 auto; padding: clamp(128px, 14vw, 208px) clamp(20px, 3vw, 40px) clamp(96px, 10vw, 144px); display: flex; flex-direction: column; gap: 40px">
+<h2 class="hd rv" style="margin: 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.06">Find your way in.</h2>
+<div class="rv" style="display: flex; flex-direction: column; border-bottom: 1px solid #2A2722">
+
+<a data-i="0" class="wrow g12" href="https://01health.ai/uk/request-demo" style="text-decoration: none; color: #F3EFE7; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; align-items: center; border-top: 1px solid #2A2722; padding: 30px 28px">
+<span class="hd who" style="grid-column: span 4; font-size: 26px; line-height: 1.15">I run a practice or group</span>
+<span style="grid-column: 6 / span 4; font-size: 16px; line-height: 1.55; color: #A8A196">Bring specialist care to every site, with the specialists and support already in place.</span>
+<span class="do" style="grid-column: 10 / span 3; justify-self: end; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 4px; border: 1px solid #4A453D; color: #F3EFE7; text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap">Talk to partnerships</span>
+</a>
+
+<a data-i="1" class="wrow g12" href="#companies" style="text-decoration: none; color: #F3EFE7; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; align-items: center; border-top: 1px solid #2A2722; padding: 30px 28px">
+<span class="hd who" style="grid-column: span 4; font-size: 26px; line-height: 1.15">I’m a dentist</span>
+<span style="grid-column: 6 / span 4; font-size: 16px; line-height: 1.55; color: #A8A196">Start with orthodontics through 32Co or sleep through Aerox. Each comes with its own specialists behind you.</span>
+<span class="do" style="grid-column: 10 / span 3; justify-self: end; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 4px; border: 1px solid #4A453D; color: #F3EFE7; text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap">Choose a company</span>
+</a>
+
+<a data-i="2" class="wrow g12" href="mailto:hello@32co.com" style="text-decoration: none; color: #F3EFE7; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; align-items: center; border-top: 1px solid #2A2722; padding: 30px 28px">
+<span class="hd who" style="grid-column: span 4; font-size: 26px; line-height: 1.15">I’m an investor</span>
+<span style="grid-column: 6 / span 4; font-size: 16px; line-height: 1.55; color: #A8A196">We’re building one specialty at a time, on the same people, standards and technology.</span>
+<span class="do" style="grid-column: 10 / span 3; justify-self: end; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 4px; border: 1px solid #4A453D; color: #F3EFE7; text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap">Get in touch</span>
+</a>
+
+<a data-i="3" class="wrow g12" href="https://01health.ai/uk/careers" style="text-decoration: none; color: #F3EFE7; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; align-items: center; border-top: 1px solid #2A2722; padding: 30px 28px">
+<span class="hd who" style="grid-column: span 4; font-size: 26px; line-height: 1.15">I want to join</span>
+<span style="grid-column: 6 / span 4; font-size: 16px; line-height: 1.55; color: #A8A196">More than 100 people are bringing specialist care to every local clinic. See where you’d fit.</span>
+<span class="do" style="grid-column: 10 / span 3; justify-self: end; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 4px; border: 1px solid #4A453D; color: #F3EFE7; text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap">See open roles</span>
+</a>
+
+</div>
+</section>
+
+<footer style="max-width: 1360px; margin: 0 auto; padding: 28px clamp(20px, 3vw, 40px) 40px; border-top: 1px solid #2A2722; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; font-size: 14px; color: #A8A196">
+<img src="assets/354f62fc5f.svg" alt="01Health" style="display: block; height: 18px; width: auto">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px">
+<a class="nl" href="https://www.32co.com/">32Co</a>
+<a class="nl" href="https://01health.ai/uk/sleep">Aerox</a>
+<a class="nl" href="https://01health.ai/uk/careers">Careers</a>
+<a class="nl" href="#proof">Sources</a>
+<a class="nl" href="#top">LinkedIn</a>
+</div>
+<span>© 2026 01Health, London</span>
+</footer>
+
+</div>
+<script>
+(function(){
+var n=5,story=0;
+var track=document.querySelector('.vtrack'),cards=[].slice.call(document.querySelectorAll('.vcard')),count=document.querySelector('#stories .mono');
+function stop(c){var v=c.querySelector('video');if(v){v.hidden=true;v.pause();}}
+function play(c){var v=c.querySelector('video');if(!v)return;if(!v.src)v.src=v.dataset.src;v.hidden=false;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+function show(i){story=(i+n)%n;
+ track.style.transform='translateX(calc(clamp(300px, 80vw, 1160px) * -'+(story+0.5)+' - '+(story*16)+'px))';
+ count.textContent=(story+1)+' / '+n;
+ cards.forEach(function(c,j){var on=j===story;c.style.filter=on?'none':'brightness(.42)';c.setAttribute('aria-pressed',on);c.querySelector('.vt').style.opacity=on?1:0;stop(c);});}
+cards.forEach(function(c,j){c.addEventListener('click',function(){show(j)});
+ c.addEventListener('mouseenter',function(){if(j===story)play(c)});
+ c.addEventListener('mouseleave',function(){stop(c)});});
+document.querySelector('[data-onclick="prevStory"]').addEventListener('click',function(){show(story-1)});
+document.querySelector('[data-onclick="nextStory"]').addEventListener('click',function(){show(story+1)});
+var accs=[].slice.call(document.querySelectorAll('.acc'));
+function open(i){accs.forEach(function(b,j){var on=j===i;b.setAttribute('aria-expanded',on);b.querySelector('.sg').textContent=on?'\u2212':'+';b.parentNode.querySelector('p').hidden=!on;});}
+accs.forEach(function(b,j){b.addEventListener('click',function(){open(b.getAttribute('aria-expanded')==='true'?-1:j)});});
+})();</script>
+</body>
+</html>
